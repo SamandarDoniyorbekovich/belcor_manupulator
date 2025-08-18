@@ -39,7 +39,6 @@ export const LoginPage: React.FC = () => {
   }, [isAuthenticated, navigate]);
 
   useEffect(() => {
-    // Pre-fill credentials for convenience
     setValue('username', AUTH_CONFIG.USERNAME);
     setValue('password', AUTH_CONFIG.PASSWORD);
   }, [setValue]);

@@ -13,7 +13,7 @@ export const generateRandomSamples = (count: number = 5): Sample[] => {
       x = Math.floor(Math.random() * TABLE_CONFIG.WIDTH);
       y = Math.floor(Math.random() * TABLE_CONFIG.HEIGHT);
       positionKey = `${x},${y}`;
-    } while (usedPositions.has(positionKey) || (x === 0 && y === 0)); // Avoid initial position
+    } while (usedPositions.has(positionKey) || (x === 0 && y === 0)); 
     
     usedPositions.add(positionKey);
     samples.push({

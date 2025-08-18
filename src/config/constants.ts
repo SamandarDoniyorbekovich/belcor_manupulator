@@ -7,7 +7,7 @@ export const TABLE_CONFIG = {
 export const MANIPULATOR_CONFIG = {
   INITIAL_X: 0,
   INITIAL_Y: 0,
-  ANIMATION_SPEED: 500, // milliseconds
+  ANIMATION_SPEED: 500, 
 };
 
 export const AUTH_CONFIG = {

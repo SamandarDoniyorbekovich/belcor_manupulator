@@ -51,11 +51,9 @@ const manipulatorSlice = createSlice({
       const originalCommands = action.payload;
       const optimizedCommands = optimizeCommands(originalCommands);
       
-      // Save current state for history
       const samplesBefore = [...state.table.samples];
       const manipulatorState = { ...state.table.manipulator };
       
-      // Create history entry
       const historyEntry: CommandHistory = {
         id: Date.now().toString(),
         originalCommand: originalCommands,
@@ -63,7 +61,7 @@ const manipulatorSlice = createSlice({
         date: new Date().toLocaleDateString(),
         time: new Date().toLocaleTimeString(),
         samplesBefore,
-        samplesAfter: [...samplesBefore], // Will be updated after execution
+        samplesAfter: [...samplesBefore], 
         manipulatorState,
       };
       
@@ -80,7 +78,6 @@ const manipulatorSlice = createSlice({
       const parsedCommands = parseOptimizedCommands(optimizedCommands);
       
       if (state.currentCommandIndex >= parsedCommands.length) {
-        // Execution completed - update samplesAfter in history
         historyEntry.samplesAfter = [...state.table.samples];
         state.isExecuting = false;
         state.currentCommandIndex = 0;
@@ -96,19 +93,19 @@ const manipulatorSlice = createSlice({
       const manipulator = state.table.manipulator;
       
       switch (command) {
-        case 'Л': // Left
+        case 'Л': 
           if (manipulator.x > 0) manipulator.x--;
           break;
-        case 'П': // Right
+        case 'П':
           if (manipulator.x < state.table.width - 1) manipulator.x++;
           break;
-        case 'В': // Up
+        case 'В':
           if (manipulator.y > 0) manipulator.y--;
           break;
-        case 'Н': // Down
+        case 'Н':
           if (manipulator.y < state.table.height - 1) manipulator.y++;
           break;
-        case 'О': // Pick
+        case 'О': 
           if (!manipulator.hasSample) {
             const sampleIndex = state.table.samples.findIndex(
               sample => sample.x === manipulator.x && sample.y === manipulator.y
@@ -119,7 +116,7 @@ const manipulatorSlice = createSlice({
             }
           }
           break;
-        case 'Б': // Drop
+        case 'Б': 
           if (manipulator.hasSample) {
             const newSample: Sample = {
               id: `sample-${Date.now()}`,

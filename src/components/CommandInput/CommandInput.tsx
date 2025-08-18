@@ -51,7 +51,7 @@ export const CommandInput: React.FC = () => {
   const onSubmit = (data: CommandFormData) => {
     if (data.commands.trim()) {
       dispatch(executeCommands(data.commands));
-      reset(); // Clear form after submission
+      reset(); 
     }
   };
 
